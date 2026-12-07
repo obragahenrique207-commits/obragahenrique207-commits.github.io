@@ -68,6 +68,17 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.2);
     }
+    .santander-card {
+      background: rgba(18, 8, 8, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(236, 0, 0, 0.22);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .santander-card:hover {
+      border-color: rgba(255, 85, 30, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -10px rgba(236, 0, 0, 0.25);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200 grid-bg">
@@ -82,7 +93,11 @@
       
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
         <a href="#sobre" class="hover:text-white transition">Sobre</a>
-        <a href="#stack" class="hover:text-white transition">Stack & Foco</a>
+        <a href="#santander" class="hover:text-red-400 transition flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#EC0000]"></span>
+          Santander
+        </a>
+        <a href="#stack" class="hover:text-white transition">Stack</a>
         <a href="#projetos" class="hover:text-white transition">Projetos</a>
         <a href="#contato" class="hover:text-white transition">Contato</a>
       </nav>
@@ -110,10 +125,10 @@
     <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
       
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-[#EC0000]"></span>
+        <a href="#santander" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-red-950/40 border border-red-500/30 text-xs font-mono text-red-200 hover:border-red-500/60 transition">
+          <span class="w-2 h-2 rounded-full bg-[#EC0000] animate-ping"></span>
           Jovem Aprendiz de Data & AI @ Santander
-        </div>
+        </a>
 
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
           Construindo soluções com <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400">Dados, IA e Código.</span>
@@ -163,7 +178,7 @@
             <p class="pl-4">nome: <span class="text-emerald-400">"Arthur Braga"</span>,</p>
             <p class="pl-4">github: <span class="text-emerald-400">"@obragahenrique207-commits"</span>,</p>
             <p class="pl-4">role: <span class="text-emerald-400">"Data & AI Apprentice"</span>,</p>
-            <p class="pl-4">company: <span class="text-emerald-400">"Santander"</span>,</p>
+            <p class="pl-4">company: <span class="text-red-400">"Santander"</span>,</p>
             <p class="pl-4">focus: [</p>
             <p class="pl-8"><span class="text-amber-300">"Data Analytics & AI"</span>,</p>
             <p class="pl-8"><span class="text-amber-300">"Web & SaaS Building"</span>,</p>
@@ -203,11 +218,103 @@
     </div>
   </section>
 
+  <!-- SEÇÃO EXCLUSIVA SANTANDER — DATA & AI (Inspirada no banner de ondas luminosas) -->
+  <section id="santander" class="relative py-24 px-6 border-y border-red-500/20 overflow-hidden bg-[#090303]">
+    <!-- Canvas animado reproduzindo a malha de ondas luminosas vermelho/laranja -->
+    <canvas id="santander-wave-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+    
+    <!-- Gradiente de profundidade para leitura nítida -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#090303]/90 via-[#090303]/65 to-[#090303]/85 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto">
+      <!-- Cabeçalho com Identidade Visual Data & AI Santander -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-red-500/20">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-red-400">02 // Experiência Corporativa</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
+            Atuação em <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#EC0000] via-orange-500 to-amber-400">Data & AI</span>
+          </h2>
+        </div>
+
+        <!-- Assinatura estilizada estilo Banner Data & AI Santander -->
+        <div class="flex flex-col items-start md:items-end select-none">
+          <div class="text-3xl sm:text-4xl font-light tracking-tight text-white leading-none">
+            Data <span class="font-normal text-orange-400">&amp;</span> <span class="font-semibold">AI</span>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5 text-white/95 font-semibold tracking-wide text-base">
+            <!-- Ícone chama estilizada -->
+            <svg class="w-5 h-5 text-[#EC0000]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.6 2.2c.4 2.2-.8 3.9-2.2 5.3-1.3 1.3-2.5 2.6-2.1 4.6.2 1.1.9 2 1.8 2.6-.4-1.5.3-2.9 1.5-4.1 1.3-1.3 2.7-2.8 2.3-5.2-.1-.9-.6-2.1-1.3-3.2zm4.2 5.1c.2 1.6-.7 2.9-1.8 4-1.1 1.1-2 2.2-1.7 3.8.2.9.8 1.6 1.5 2.1-.3-1.2.3-2.4 1.3-3.4 1.1-1.1 2.2-2.3 1.9-4.3-.1-.7-.5-1.5-1.2-2.2zM6.5 15.5c-1.4.8-2.3 1.8-2.3 3 0 2.1 3.5 3.5 7.8 3.5s7.8-1.4 7.8-3.5c0-1.1-.9-2-2.2-2.8.4.5.6 1 .6 1.5 0 1.4-2.8 2.5-6.2 2.5s-6.2-1.1-6.2-2.5c0-.6.3-1.2.7-1.7z"/>
+            </svg>
+            <span>Santander</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo & Pilares dentro do Santander -->
+      <div class="grid lg:grid-cols-12 gap-8 mt-10 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/15 border border-red-500/30 text-xs font-mono text-red-300">
+            Jovem Aprendiz • Tecnologia & Dados
+          </div>
+          <h3 class="text-2xl font-bold text-white leading-snug">
+            Transformando dados e processos em inteligência aplicada ao negócio.
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Como <strong class="text-white">Jovem Aprendiz de Data & AI no Santander</strong>, faço parte de um ecossistema orientado por dados, automação e inovação contínua, apoiando entregas que conectam estruturação de informações, interfaces internas e cultura analítica.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="santander-card p-5 rounded-2xl">
+            <div class="w-9 h-9 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-3">
+              <i data-lucide="network" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-white font-semibold mb-1.5">Cultura Data-Driven & IA</h4>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              Imersão diária em boas práticas de governança, organização de dados e aplicação estratégica de Inteligência Artificial no setor financeiro.
+            </p>
+          </div>
+
+          <div class="santander-card p-5 rounded-2xl">
+            <div class="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-3">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-white font-semibold mb-1.5">Soluções & Fluxos Corporativos</h4>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              Desenvolvimento de interfaces funcionais e formulários estruturados em Power Apps para cargas massivas e otimização operacional.
+            </p>
+          </div>
+
+          <div class="santander-card p-5 rounded-2xl">
+            <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-3">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-white font-semibold mb-1.5">Eficiência & Escalabilidade</h4>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              Foco em padronização, redução de trabalho manual e clareza visual para apoiar times multidisciplinares com agilidade.
+            </p>
+          </div>
+
+          <div class="santander-card p-5 rounded-2xl">
+            <div class="w-9 h-9 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-3">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-white font-semibold mb-1.5">Evolução Contínua</h4>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              Conexão constante entre aprendizado técnico (Python, Dados, Segurança) e entrega de valor real dentro do ambiente bancário.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Stack & Áreas de Atuação -->
-  <section id="stack" class="py-20 px-6 border-t border-white/5">
+  <section id="stack" class="py-20 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="mb-12">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">02 // Stack & Ecossistema</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">03 // Stack & Ecossistema</span>
         <h2 class="text-3xl font-bold text-white mt-2">O que eu uso para tirar ideias do papel</h2>
       </div>
 
@@ -247,75 +354,58 @@
     </div>
   </section>
 
-  <!-- Projetos -->
+  <!-- Projetos (Apenas SaaS de Treino e Site Coreoca) -->
   <section id="projetos" class="py-20 px-6 border-t border-white/5">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
         <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">03 // Portfólio</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04 // Portfólio</span>
           <h2 class="text-3xl font-bold text-white mt-2">Projetos & Criações</h2>
         </div>
         <a href="https://github.com/obragahenrique207-commits?tab=repositories" target="_blank" class="text-sm font-mono text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-          Ver todos os repositórios <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          Ver perfil no GitHub <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 gap-8">
         
-        <!-- Projeto 1 -->
-        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <!-- Projeto 1: SaaS de Treino -->
+        <article class="glass-card rounded-2xl p-8 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">SaaS / Fitness</span>
-              <i data-lucide="dumbbell" class="w-5 h-5 text-slate-400"></i>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">SaaS / Fitness</span>
+              <i data-lucide="dumbbell" class="w-6 h-6 text-cyan-400"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Plataforma SaaS de Treinos</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-6">
-              Aplicação voltada para prescrição e acompanhamento de treinos com biblioteca visual otimizada de execução de exercícios para alunos e treinadores.
+            <h3 class="text-2xl font-bold text-white mb-3">Plataforma SaaS de Treinos</h3>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-6">
+              Aplicação SaaS voltada para prescrição e acompanhamento de treinos, contando com biblioteca visual leve e otimizada de execução de exercícios para alunos e treinadores.
             </p>
           </div>
-          <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+          <div class="pt-5 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
             <span>Web App • UI/UX • Performance</span>
-            <span class="text-cyan-400">Em desenvolvimento</span>
+            <span class="inline-flex items-center gap-1.5 text-cyan-400">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              Em desenvolvimento
+            </span>
           </div>
         </article>
 
-        <!-- Projeto 2 -->
-        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <!-- Projeto 2: Site Coreoca -->
+        <article class="glass-card rounded-2xl p-8 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">Web & 3D</span>
-              <i data-lucide="sparkles" class="w-5 h-5 text-slate-400"></i>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">Web & 3D</span>
+              <i data-lucide="sparkles" class="w-6 h-6 text-purple-400"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Coreoca — Showcase Interativo</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-6">
-              Landing page moderna desenvolvida em Next.js/React com mascote 3D customizado e modelado via IA para apresentação de projeto de nutrição.
+            <h3 class="text-2xl font-bold text-white mb-3">Coreoca — Showcase Interativo</h3>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-6">
+              Site moderno desenvolvido em Next.js e React com mascote 3D customizado e modelado via IA para apresentação interativa de produto na área de nutrição.
             </p>
           </div>
-          <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
+          <div class="pt-5 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
             <span>Next.js • Vercel • 3D AI</span>
-            <a href="https://coreoca.vercel.app/" target="_blank" class="text-cyan-400 hover:underline inline-flex items-center gap-1">
-              Acessar <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 3 -->
-        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Python / Analytics</span>
-              <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Match Stats & Analytics</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-6">
-              Motor de análise de desempenho esportivo em Python que calcula aproveitamento, saldo de gols, detecção de goleadas e projeção de tabela em tempo real.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-400">
-            <span>Python • Lógica • Dashboard</span>
-            <a href="https://github.com/obragahenrique207-commits" target="_blank" class="text-emerald-400 hover:underline inline-flex items-center gap-1">
-              GitHub <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <a href="https://coreoca.vercel.app/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 hover:bg-purple-500 hover:text-white transition inline-flex items-center gap-1.5">
+              Visitar site <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
           </div>
         </article>
@@ -330,7 +420,7 @@
       <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-transparent to-indigo-500/10 pointer-events-none"></div>
         
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04 // Conexão</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">05 // Conexão</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">
           Quer conversar, criar algo junto ou trocar ideias sobre minhas criações?
         </h2>
@@ -373,6 +463,7 @@
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Efeito de digitação no terminal
     const phrases = [
       "explorando dados e modelos de IA...",
       "construindo interfaces modernas...",
@@ -406,8 +497,104 @@
 
       setTimeout(typeLoop, speed);
     }
-
     typeLoop();
+
+    // Animação de malha de ondas luminosas (Identidade Data & AI Santander)
+    (function initSantanderWave() {
+      const canvas = document.getElementById('santander-wave-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, time = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Brilho ambiente vermelho/laranja no fundo
+        const glow1 = ctx.createRadialGradient(width * 0.22, height * 0.65, 10, width * 0.22, height * 0.65, width * 0.45);
+        glow1.addColorStop(0, 'rgba(236, 0, 0, 0.28)');
+        glow1.addColorStop(0.5, 'rgba(255, 85, 0, 0.10)');
+        glow1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, width, height);
+
+        const glow2 = ctx.createRadialGradient(width * 0.82, height * 0.45, 10, width * 0.82, height * 0.45, width * 0.4);
+        glow2.addColorStop(0, 'rgba(255, 65, 0, 0.24)');
+        glow2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, width, height);
+
+        const cols = 58;
+        const rows = 22;
+        const points = [];
+
+        for (let r = 0; r < rows; r++) {
+          const rowPoints = [];
+          const v = r / (rows - 1);
+          for (let c = 0; c < cols; c++) {
+            const u = c / (cols - 1);
+            const x = u * (width + 120) - 60;
+            const wave1 = Math.sin(u * 6.5 + time + v * 3.2) * 34;
+            const wave2 = Math.cos(u * 4.0 - time * 0.8 + v * 5.0) * 22;
+            const baseY = height * (0.25 + v * 0.65);
+            const y = baseY + wave1 + wave2;
+            const crest = Math.max(0, 1 - Math.abs(wave1 + wave2) / 52);
+            rowPoints.push({ x, y, crest, v });
+          }
+          points.push(rowPoints);
+        }
+
+        // Linhas da malha
+        ctx.lineWidth = 0.8;
+        for (let r = 0; r < rows; r++) {
+          ctx.beginPath();
+          for (let c = 0; c < cols; c++) {
+            const p = points[r][c];
+            if (c === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          const alpha = 0.12 + (1 - Math.abs(r / rows - 0.5)) * 0.22;
+          ctx.strokeStyle = `rgba(255, 72, 20, ${alpha})`;
+          ctx.stroke();
+        }
+
+        for (let c = 0; c < cols; c++) {
+          ctx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            const p = points[r][c];
+            if (r === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = 'rgba(236, 0, 0, 0.14)';
+          ctx.stroke();
+        }
+
+        // Nós luminosos (partículas na interseção da grade)
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const p = points[r][c];
+            const intensity = 0.25 + p.crest * 0.75;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.1 + p.crest * 1.1, 0, Math.PI * 2);
+            ctx.fillStyle = p.crest > 0.65
+              ? `rgba(255, 195, 110, ${intensity})`
+              : `rgba(255, 68, 25, ${intensity * 0.7})`;
+            ctx.fill();
+          }
+        }
+
+        time += 0.015;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
   </script>
 </body>
 </html>
