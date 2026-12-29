@@ -100,8 +100,39 @@
     @media(max-width:800px){.hero{grid-template-columns:1fr;gap:42px;padding-top:65px}.visual{max-width:650px}.navlinks{display:none}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.section-head{display:block}.section-desc{margin-top:14px}.project{grid-template-columns:1fr}.project-link{justify-self:start}}
     @media(max-width:500px){.wrap{width:min(100% - 32px,1120px)}header{height:66px}.github{display:none}h1{letter-spacing:-2.4px}.hero{padding:55px 0}.skills{grid-template-columns:1fr}section{padding:60px 0}.project{padding:22px}.footer-inner{flex-direction:column}}
   </style>
+  <link rel="stylesheet" href="portfolio-extras.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('loading-portfolio');
+      window.portfolioLoaderFallback = window.setTimeout(function () {
+        document.documentElement.classList.remove('loading-portfolio');
+      }, 5000);
+    }
+  </script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="github-icon" viewBox="0 0 24 24">
+    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.5 0-1.21.43-2.2 1.15-2.97-.11-.28-.5-1.41.11-2.93 0 0 .94-.3 3.05 1.13a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.05-1.13 3.05-1.13.61 1.52.22 2.65.11 2.93.72.77 1.15 1.76 1.15 2.97 0 4.27-2.6 5.21-5.09 5.49.4.35.75 1.02.75 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+  </symbol>
+</svg>
+<div id="portfolio-loader" role="region" aria-label="Carregando portfólio">
+  <div class="loader-grid" aria-hidden="true"></div>
+  <div class="loader-city" aria-hidden="true">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 173h38v-24h35v-38h42v53h24v-32h31v-62h37v62h22v25h36v-48h45v-19h21v68h32v-41h39v-27h42v64h21v-22h38v-54h29V56h7v39h31v61h30v-37h41v-19h31v62h23v-45h34V82h41v68h22v-28h50v-20h32v62h26v-45h40V69h33v-19h5v19h34v79h28v-35h34v-20h42v63h24v-30h39V82h40v66h29v-35h50v-15h23v66h27v-42h40v-21h35v60h22v-34h41v-23h37v59h23v-37h48v-18h36v56h32v-22h45v-34h39v54h26v-27h42v-16h37v45h30v-22h40v-30h40v48h32v-19h41v-30h45v48h34v-16h37v-24h45v40h34v-23h42v-20h42v36h36v-17h40v-27h46v45h37v-21h41v-17h38v36h42v-17h42v-25h40v42h40v-14h40v-25h40v37h45v-16h40v-21h38v37h50v-15h38v-22h45v37h36v-17h40v-20h40v37h40v-16h40v-20h45v36H1440v78H0z"/>
+    </svg>
+  </div>
+  <div class="loader-sweep" aria-hidden="true"></div>
+  <div class="loader-content">
+    <div class="loader-emblem" aria-hidden="true">&lt;/&gt;</div>
+    <div class="loader-name">arthur<span>.braga</span></div>
+    <div class="loader-location">Santo André · SP</div>
+    <div class="loader-track" aria-hidden="true"><div class="loader-fill"></div></div>
+    <div class="loader-status" aria-hidden="true"><span>Iniciando portfólio</span><span>01 / 01</span></div>
+    <button type="button" class="loader-skip">Pular abertura</button>
+  </div>
+</div>
 <header>
   <nav class="wrap">
     <a class="brand" href="#">arthur<span>.braga</span></a>
@@ -109,7 +140,7 @@
       <a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#conhecimentos">Conhecimentos</a><a href="#projeto">Projeto</a>
     </div>
     <div class="navright">
-      <a class="github" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="github" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer" aria-label="GitHub (abre em nova aba)"><svg class="github-mark" aria-hidden="true" focusable="false"><use href="#github-icon"></use></svg><span class="github-label">GitHub ↗</span></a>
       <a class="contact" href="https://wa.me/5511984839356" target="_blank" rel="noreferrer">Contato ↗</a>
     </div>
   </nav>
@@ -128,7 +159,7 @@
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#projeto">Ver meu projeto <span>↗</span></a>
-        <a class="btn btn-secondary" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        <a class="btn btn-secondary" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer"><svg class="github-mark" aria-hidden="true" focusable="false"><use href="#github-icon"></use></svg> GitHub <span>↗</span></a>
       </div>
     </div>
     <div class="visual">
@@ -196,7 +227,7 @@
         <p>Estou aberto a conversar sobre tecnologia, oportunidades de estágio, desenvolvimento de software e aprendizado em Engenharia de IA.</p>
         <div class="actions" style="justify-content:center">
           <a class="btn btn-primary" href="https://wa.me/5511984839356" target="_blank" rel="noreferrer">Falar pelo WhatsApp ↗</a>
-          <a class="btn btn-secondary" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer">Meu GitHub ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/obragahenrique207-commits" target="_blank" rel="noreferrer"><svg class="github-mark" aria-hidden="true" focusable="false"><use href="#github-icon"></use></svg> Meu GitHub ↗</a>
           <a class="btn btn-secondary" href="https://instagram.com/ubragadev" target="_blank" rel="noreferrer">Instagram ↗</a>
         </div>
       </div>
@@ -313,5 +344,6 @@
     }
   })();
 </script>
+<script src="portfolio-loader.js"></script>
 </body>
 </html>

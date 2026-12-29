@@ -1,0 +1,32 @@
+/* Portfolio opening and GitHub links */
+html,body{overflow-x:clip}
+.github-mark{width:1.15em;height:1.15em;display:inline-block;flex:none;fill:currentColor;vertical-align:middle}
+.github-link{display:inline-flex;align-items:center;gap:7px}
+.github-link .github-mark{width:19px;height:19px}
+.github{display:inline-flex;align-items:center;gap:7px}
+.github:hover,.github-link:hover{color:#fff}
+#portfolio-loader{display:none}
+.loading-portfolio{overflow:hidden}
+.loading-portfolio #portfolio-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#08090b;color:#f5f5f6;opacity:1;transition:opacity .35s ease;overflow:hidden}
+.loading-portfolio #portfolio-loader.is-leaving{opacity:0;pointer-events:none}
+.loader-grid{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(237,28,36,.19),transparent 48%),linear-gradient(rgba(255,105,83,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,105,83,.065) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
+.loader-city{position:absolute;inset:auto 0 0;height:clamp(95px,23vh,240px);pointer-events:none;opacity:.8;animation:city-rise 3.65s ease-out both}
+.loader-city svg{display:block;width:100%;height:100%;fill:#120e13;stroke:rgba(255,76,60,.38);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.loader-sweep{position:absolute;inset:-35%;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 36%,rgba(0,0,0,.12) 42%,rgba(0,0,0,.68) 49%,rgba(237,28,36,.19) 50%,rgba(255,105,65,.09) 51%,transparent 57%);transform:translateX(-65%);animation:shadow-pass 3.65s cubic-bezier(.35,.05,.25,1) both}
+#portfolio-loader:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.42) 100%)}
+.loader-content{position:relative;z-index:3;width:min(360px,calc(100% - 48px));text-align:center}
+.loader-emblem{width:76px;height:76px;margin:0 auto 25px;display:grid;place-items:center;border:1px solid rgba(237,28,36,.55);border-radius:20px;background:linear-gradient(145deg,rgba(237,28,36,.19),#101216);box-shadow:0 0 45px rgba(237,28,36,.18);font:700 28px 'DM Mono',monospace;color:#ff6757}
+.loader-name{font:500 22px 'DM Mono',monospace;letter-spacing:-1px}
+.loader-name span{color:#ff5146}
+.loader-location,.loader-status{font:11px 'DM Mono',monospace;letter-spacing:1.2px;color:#a7a8af;text-transform:uppercase}
+.loader-location{margin:9px 0 25px}
+.loader-track{height:3px;background:#292024;border-radius:8px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,#ed1c24,#ff8949);transform-origin:left;animation:loader-progress 3.65s linear forwards}
+.loader-status{display:flex;justify-content:space-between;margin-top:10px;font-size:10px}
+.loader-skip{margin-top:25px;background:transparent;border:1px solid #423034;border-radius:8px;color:#c9c9ce;padding:8px 14px;font:12px 'DM Mono',monospace;cursor:pointer}
+.loader-skip:hover,.loader-skip:focus-visible{border-color:#ff6757;color:#fff}
+@keyframes loader-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shadow-pass{0%{transform:translateX(-65%);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(65%);opacity:0}}
+@keyframes city-rise{from{transform:translateY(12px);opacity:.45}to{transform:translateY(0);opacity:.8}}
+@media(max-width:500px){.github{display:inline-flex}.github .github-label{display:none}.navright{gap:10px}}
+@media(prefers-reduced-motion:reduce){.loading-portfolio #portfolio-loader{display:none}.loader-fill{animation:none}}
